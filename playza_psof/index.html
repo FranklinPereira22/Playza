@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playza - Loja de Instrumentos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container nav-content">
+        <div class="logo">
+            <a href="index.html"><img src="img/logo.png" alt="Playza Logo" class="header-logo-img"></a>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Início</a>
+            <a href="pages/produtos.html">Produtos</a>
+            <a href="pages/contato.html">Contato</a> 
+        </nav>
+        <div class="header-actions">
+            <form id="headerSearchForm" onsubmit="handleHeaderSearch(event)">
+                <div class="search-bar">
+                    <button type="submit" class="search-icon-btn"><i class="fas fa-search"></i></button>
+                    <input type="text" id="headerSearchInput" placeholder="Buscar instrumentos...">
+                </div>
+            </form>
+            
+            <a href="pages/carrinho.html" class="action-icon cart-icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                Carrinho
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+            
+            <a href="pages/login.html" class="action-icon"><i class="fas fa-user-circle"></i> Entrar</a>
+            <a href="pages/cadastro.html" class="btn-primary">Cadastrar</a>
+        </div>
+    </div>
+</header>
+
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Playza</h1>
+            <h2>Sua música, nossa paixão</h2>
+            <p>Descubra nossa incrível coleção de instrumentos musicais com qualidade excepcional e preços especiais. De
+                guitarra ao piano, temos tudo para despertar o músico que existe em você.</p>
+            <div class="hero-buttons">
+                <a href="pages/produtos.html" class="btn-hero-primary">Ver Produtos</a>
+                <a href="pages/contato.html" class="btn-hero-secondary">Fale Conosco</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-section">
+        <div class="container">
+            <h3>Explore por Categoria</h3>
+            <p class="section-description">Encontre o instrumento perfeito para você em nossas categorias cuidadosamente
+                organizadas.</p>
+            <div class="category-grid">
+                <div class="category-card" style="background-image: url('img/categoria-violao.jpg');">
+                    <div class="category-info">
+                        <h4>Violões</h4>
+                        <p>120+ produtos</p>
+                    </div>
+                </div>
+                <div class="category-card" style="background-image: url('img/categoria-piano.jpg');">
+                    <div class="category-info">
+                        <h4>Pianos/Teclados</h4>
+                        <p>80+ produtos</p>
+                    </div>
+                </div>
+                <div class="category-card" style="background-image: url('img/categoria-bateria.jpg');">
+                    <div class="category-info">
+                        <h4>Baterias</h4>
+                        <p>45+ produtos</p>
+                    </div>
+                </div>
+                <div class="category-card" style="background-image: url('img/categoria-violino.jpg');">
+                    <div class="category-info">
+                        <h4>Violinos</h4>
+                        <p>38+ produtos</p>
+                    </div>
+                </div>
+                <div class="category-card" style="background-image: url('img/categoria-guitarra.jpg');">
+                    <div class="category-info">
+                        <h4>Guitarras</h4>
+                        <p>95+ produtos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <h3>Produtos em Destaque</h3>
+            <p class="section-description">Selecionamos os melhores instrumentos com ótima qualidade e preços especiais
+            </p>
+            <div id="produtosList" class="product-grid">
+                </div>
+            <div class="text-center">
+                <a href="pages/produtos.html" class="btn-secondary">Ver Todos os Produtos</a>
+            </div>
+        </div>
+    </section>
+    <section class="newsletter-section">
+        <div class="container newsletter-content">
+            <i class="fas fa-envelope newsletter-icon"></i>
+            <h3>Fique por Dentro das Novidades</h3>
+            <p>Receba ofertas exclusivas, lançamentos e dicas musicais diretamente no seu e-mail</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" class="email-input">
+                <button class="btn-hero-primary">Inscrever-se</button>
+            </div>
+            <p class="no-spam">Não enviamos spam. Você pode cancelar a qualquer momento.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <div class="logo-footer">PLAYZA</div>
+                <p>Há mais de 20 anos oferecendo os melhores instrumentos musicais para músicos iniciantes e
+                    profissionais.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-x"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Categorias</h4>
+                <ul>
+                    <li><a href="#">Violões e Guitarras</a></li>
+                    <li><a href="#">Pianos e Teclados</a></li>
+                    <li><a href="#">Baterias</a></li>
+                    <li><a href="#">Instrumentos de Corda</a></li>
+                    <li><a href="#">Instrumentos de Sopro</a></li>
+                    <li><a href="#">Acessórios</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Política de Trocas</a></li>
+                    <li><a href="#">Garantia</a></li>
+                    <li><a href="#">Entrega e Frete</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone-alt"></i> (11) 3456-7890</p>
+                <p><i class="fas fa-envelope"></i> contato@playza.com.br</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua da Música, 123 <br> Centro - São Paulo, SP</p>
+                <h4 class="schedule-title">Horário de Atendimento:</h4>
+                <p>Segunda a Sexta: 9h às 18h</p>
+                <p>Sábado: 9h às 17h</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Playza . Todos os direitos reservados.</p>
+            <p>CNPJ: 12.345.678/0001-90 | Certificado SSL</p>
+        </div>
+    </footer>
+
+<script>
+    // ===============================================
+    // CONFIGURAÇÃO E DADOS BASE
+    // ===============================================
+
+    // Seus dados base (mantidos para inicialização)
+    const PRODUTOS_BASE = [
+        { id: 1, nome: "Violão Eletroacústico Tagima", preco: "1250.99", categoria: "Violão", imagem: "img/violao_eletroacustico_tagima.webp" },
+        { id: 2, nome: "Bateria Acústica Michael Classic", preco: "3500.50", categoria: "Bateria", imagem: "img/bateria_acustica_michael_classic.webp" },
+        { id: 3, nome: "Teclado Arranjador Yamaha PSR-E473", preco: "2900.00", categoria: "Piano", imagem: "img/teclado_arranjador_yamaha_PSR-E473.jpg" }
+    ];
+
+    const MAX_PRODUTOS_DESTAQUE = 4;
+
+
+    // ===============================================
+    // FUNÇÕES GERAIS E DE LOCALSTORAGE
+    // ===============================================
+
+    function formatarPrecoBR(valor) {
+        // Assume que o valor está em formato string com ponto para decimal, ex: "1250.99"
+        const precoFloat = parseFloat(valor); 
+        if (isNaN(precoFloat)) return "R$ --";
+        
+        return new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+            minimumFractionDigits: 2
+        }).format(precoFloat);
+    }
+
+    function initializeProducts() {
+        if (!localStorage.getItem('produtos')) {
+            // Garante que o LocalStorage guarde a string de preço correta (com ponto para decimal)
+            localStorage.setItem('produtos', JSON.stringify(PRODUTOS_BASE));
+        }
+    }
+    
+    function getProdutos() {
+        initializeProducts();
+        return JSON.parse(localStorage.getItem('produtos')) || [];
+    }
+
+    function getProdutoById(id) {
+        const idNumber = parseInt(id); // Converte para número para comparação correta
+        const todosProdutos = getProdutos();
+        return todosProdutos.find(p => p.id === idNumber); 
+    }
+    
+    // ===============================================
+    // LÓGICA DO CARRINHO (Essencial para o INDEX)
+    // ===============================================
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem('cart')) || [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function addToCart(product) {
+        let cart = getCart();
+        const existingItem = cart.find(item => item.id === product.id);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                nome: product.nome,
+                // Aqui, o 'preco' é salvo como a string de preço original (ex: "1250.99")
+                preco: product.preco, 
+                imagem: product.imagem,
+                quantity: 1
+            });
+        }
+
+        saveCart(cart);
+        alert(`${product.nome} adicionado(a) ao carrinho!`);
+        updateCartCount();
+    }
+    
+    window.handleAddToCart = function(productId) {
+        const product = getProdutoById(productId);
+        if (product) {
+            addToCart(product);
+        } else {
+            alert("Produto não encontrado!");
+        }
+    }
+    
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        const cartIcon = document.getElementById('cartCount');
+        
+        if (cartIcon) {
+            cartIcon.textContent = count > 0 ? count : '';
+            cartIcon.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    // ===============================================
+    // LÓGICA DE BUSCA E RENDERIZAÇÃO
+    // ===============================================
+
+    function handleHeaderSearch(event) {
+        event.preventDefault(); 
+        
+        const input = document.getElementById('headerSearchInput');
+        const termo = input.value.trim();
+
+        if (termo) {
+            const termoCodificado = encodeURIComponent(termo);
+            window.location.href = `pages/produtos.html?q=${termoCodificado}`; 
+        } else {
+            window.location.href = 'pages/produtos.html';
+        }
+    }
+
+    function updateProdutoList() {
+        const produtos = getProdutos(); 
+        const lista = document.getElementById('produtosList');
+        lista.innerHTML = ''; 
+        
+        if (produtos.length === 0) {
+            lista.innerHTML = '<p style="text-align: center; grid-column: 1 / -1;">Nenhum produto em destaque. Cadastre um novo no Painel Admin!</p>';
+            return;
+        }
+
+        const produtosDestaque = produtos.slice(0, MAX_PRODUTOS_DESTAQUE);
+
+        produtosDestaque.forEach(produto => {
+            // O preço aqui é formatado para exibição na Home
+            const precoFormatado = formatarPrecoBR(produto.preco); 
+            
+            // Tratamento da imagem (já que o index.html está na raiz)
+            const imagemSrc = produto.imagem && produto.imagem.startsWith('data:image') 
+                ? produto.imagem 
+                : produto.imagem; // Não precisa de ../
+
+            lista.innerHTML += `
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="${imagemSrc}" alt="${produto.nome}" onerror="this.onerror=null;this.src='img/placeholder.png';">
+                        <button class="favorite-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag">${produto.categoria || 'Destaque'}</span>
+                        <h4>${produto.nome}</h4>
+                        <p class="price">${precoFormatado}</p> 
+                        <button class="add-to-cart-btn" onclick="handleAddToCart(${produto.id})">
+                            <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // ===============================================
+    // INICIALIZAÇÃO
+    // ===============================================
+    document.addEventListener("DOMContentLoaded", function() {
+        initializeProducts(); // Garante que os produtos base estejam no localStorage
+        updateProdutoList(); // Renderiza os produtos na home
+        updateCartCount(); // Atualiza o contador do carrinho no header
+    });
+</script>
+</body>
+</html>

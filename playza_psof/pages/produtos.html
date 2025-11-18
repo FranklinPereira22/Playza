@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos os Produtos - Playza</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght=700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-content">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/logo.png" alt="Playza Logo" class="header-logo-img"></a>
+        </div>
+        <nav class="main-nav">
+            <a href="../index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="contato.html">Contato</a> 
+        </nav>
+        <div class="header-actions">
+            <form id="headerSearchForm" onsubmit="handleHeaderSearch(event)">
+                <div class="search-bar">
+                    <button type="submit" class="search-icon-btn"><i class="fas fa-search"></i></button>
+                    <input type="text" id="headerSearchInput" placeholder="Buscar instrumentos...">
+                </div>
+            </form>
+            
+            <a href="carrinho.html" class="action-icon cart-icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                Carrinho
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+            
+            <a href="login.html" class="action-icon"><i class="fas fa-user-circle"></i> Entrar</a>
+            <a href="cadastro.html" class="btn-primary">Cadastrar</a>
+        </div>
+    </div>
+</header>
+
+<main class="products-page-content">
+    <section class="products-header-section">
+        <div class="container">
+            <h1 class="page-title">Todos os Produtos</h1>
+            <p class="page-subtitle">Explore nossa coleção completa de instrumentos musicais de alta qualidade</p>
+
+            <div class="filter-bar">
+                <div class="search-filter-group">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Pesquisar produtos..." id="productSearchInput">
+                    </div>
+                    <div class="dropdown-filter">
+                        <i class="fas fa-list-alt"></i>
+                        <select id="categorySelect">
+                            <option value="Todas as categorias">Todas as categorias</option>
+                        </select>
+                    </div>
+                    <div class="dropdown-filter">
+                        <i class="fas fa-sort-amount-down"></i>
+                        <select id="sortSelect">
+                            <option value="nome_asc">Nome (A-Z)</option>
+                            <option value="nome_desc">Nome (Z-A)</option>
+                            <option value="preco_asc">Preço (Menor)</option>
+                            <option value="preco_desc">Preço (Maior)</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="product-count">0 produto(s) encontrado(s)</p> 
+            </div>
+        </div>
+    </section>
+
+    <section class="products-grid-section">
+        <div class="container">
+            <div class="product-grid" id="produtosList">
+                </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-about">
+            <div class="logo-footer">PLAYZA</div>
+            <p>Há mais de 20 anos oferecendo os melhores instrumentos musicais para músicos iniciantes e profissionais.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Categorias</h4>
+            <ul>
+                <li><a href="#">Violões e Guitarras</a></li>
+                <li><a href="#">Pianos e Teclados</a></li>
+                <li><a href="#">Baterias</a></li>
+                <li><a href="#">Instrumentos de Corda</a></li>
+                <li><a href="#">Instrumentos de Sopro</a></li>
+                <li><a href="#">Acessórios</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Atendimento</h4>
+            <ul>
+                <li><a href="#">Central de Ajuda</a></li>
+                <li><a href="#">Política de Trocas</a></li>
+                <li><a href="#">Garantia</a></li>
+                <li><a href="#">Entrega e Frete</a></li>
+                <li><a href="#">Termos de Uso</a></li>
+                <li><a href="#">Privacidade</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contato</h4>
+            <p><i class="fas fa-phone-alt"></i> (11) 3456-7890</p>
+            <p><i class="fas fa-envelope"></i> contato@playza.com.br</p>
+            <p><i class="fas fa-map-marker-alt"></i> Rua da Música, 123 <br> Centro - São Paulo, SP</p>
+            <h4 class="schedule-title">Horário de Atendimento:</h4>
+            <p>Segunda a Sexta: 9h às 18h</p>
+            <p>Sábado: 9h às 17h</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Playza . Todos os direitos reservados.</p>
+        <p>CNPJ: 12.345.678/0001-90 | Certificado SSL</p>
+    </div>
+</footer>
+
+<script>
+    // =========================================================================
+    // MÓDULO DE GERENCIAMENTO DO CARRINHO
+    // =========================================================================
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem('cart')) || [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function addToCart(product) {
+        let cart = getCart();
+        const existingItem = cart.find(item => item.id === product.id);
+
+        if (existingItem) {
+            existingItem.quantity += 1;
+        } else {
+            cart.push({
+                id: product.id,
+                nome: product.nome,
+                // Mantemos o preço como está salvo (geralmente "1250.99")
+                preco: product.preco, 
+                imagem: product.imagem,
+                quantity: 1
+            });
+        }
+
+        saveCart(cart);
+        alert(`${product.nome} adicionado(a) ao carrinho!`);
+        updateCartCount();
+    }
+
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        const cartIcon = document.getElementById('cartCount');
+        
+        if (cartIcon) {
+            cartIcon.textContent = count > 0 ? count : '';
+            cartIcon.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    // =========================================================================
+    // FUNÇÕES UTILITÁRIAS E DE FILTROS/ORDENAÇÃO
+    // =========================================================================
+
+    // FUNÇÃO DE BUSCA DO HEADER
+    function handleHeaderSearch(event) {
+        event.preventDefault(); 
+        
+        const input = document.getElementById('headerSearchInput');
+        const termo = input.value.trim();
+
+        if (termo) {
+            const termoCodificado = encodeURIComponent(termo);
+            // Redireciona para a própria página de produtos com o parâmetro 'q'
+            window.location.href = `produtos.html?q=${termoCodificado}`; 
+        } else {
+            window.location.href = 'produtos.html';
+        }
+    }
+
+    // SELETORES DOM
+    const produtosList = document.getElementById('produtosList');
+    const productCountDisplay = document.querySelector('.product-count');
+    const categorySelect = document.getElementById('categorySelect'); 
+    const searchInput = document.getElementById('productSearchInput');
+    const sortSelect = document.getElementById('sortSelect'); 
+    
+    // ESTADO DO FILTRO
+    let filtroCategoria = 'Todas as categorias';
+    let filtroBusca = '';
+    let filtroOrdenacao = 'nome_asc'; 
+    
+    function getProdutos() {
+        const produtos = JSON.parse(localStorage.getItem('produtos')) || [];
+        
+        return produtos.map(p => ({
+            ...p,
+            categoria: p.categoria ? p.categoria.trim() : 'Outros',
+        }));
+    }
+
+    // Função para encontrar produto pelo ID (USADA PELO CARRINHO)
+    function getProdutoById(id) {
+        const idNumber = parseInt(id); // Garante que é um número para comparação
+        const todosProdutos = getProdutos();
+        return todosProdutos.find(p => p.id === idNumber); 
+    }
+
+    // Função para lidar com o clique no botão "Adicionar ao Carrinho"
+    window.handleAddToCart = function(productId) {
+        const product = getProdutoById(productId);
+        if (product) {
+            addToCart(product);
+        } else {
+            alert("Produto não encontrado!");
+        }
+    }
+
+    // FUNÇÃO CRÍTICA CORRIGIDA para ordenação por preço
+    function precoToFloat(precoString) {
+        if (!precoString) return 0;
+        
+        let correctedValue = precoString.toString();
+        
+        // Se o formato for BR (ex: 1.250,99), remove o ponto e troca a vírgula
+        if (correctedValue.includes(',')) {
+            correctedValue = correctedValue.replace(/\./g, '');
+            correctedValue = correctedValue.replace(',', '.');
+        } 
+        // Se for US (ex: 1250.99), ele passa direto para o parseFloat, que é o correto.
+        
+        return parseFloat(correctedValue);
+    }
+    
+    // Função para formatar preço (apenas para o caso de você precisar exibir ele formatado aqui)
+    function formatarPrecoBR(valorFloat) {
+        if (isNaN(valorFloat)) return "R$ 0,00";
+        return new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+            minimumFractionDigits: 2
+        }).format(valorFloat);
+    }
+
+
+    function sortProdutos(produtos) {
+        return produtos.sort((a, b) => {
+            switch (filtroOrdenacao) {
+                case 'nome_asc':
+                    return a.nome.localeCompare(b.nome);
+                case 'nome_desc':
+                    return b.nome.localeCompare(a.nome);
+                case 'preco_asc':
+                    // Usa a função corrigida para comparar
+                    return precoToFloat(a.preco) - precoToFloat(b.preco); 
+                case 'preco_desc':
+                    // Usa a função corrigida para comparar
+                    return precoToFloat(b.preco) - precoToFloat(a.preco); 
+                default:
+                    return 0;
+            }
+        });
+    }
+    
+    // RENDERIZAÇÃO DE OPÇÕES DE CATEGORIA
+    function renderCategoryOptions() {
+        const produtos = getProdutos();
+        
+        const categorias = [...new Set(produtos.map(p => p.categoria && p.categoria.trim() !== '' ? p.categoria.trim() : 'Outros'))].sort();
+
+        categorySelect.innerHTML = '<option value="Todas as categorias">Todas as categorias</option>';
+        categorias.forEach(categoria => {
+            const option = document.createElement('option');
+            option.value = categoria;
+            option.textContent = categoria;
+            categorySelect.appendChild(option);
+        });
+        categorySelect.value = filtroCategoria;
+    }
+
+
+    function updateProdutoList() {
+        const todosProdutos = getProdutos();
+        const termoBusca = filtroBusca.toLowerCase();
+        
+        let produtosFiltrados = todosProdutos.filter(produto => {
+            const categoriaMatchDropdown = filtroCategoria === 'Todas as categorias' || produto.categoria === filtroCategoria;
+            const nomeProduto = produto.nome.toLowerCase();
+            const categoriaProduto = produto.categoria.toLowerCase();
+
+            const buscaMatch = nomeProduto.includes(termoBusca) || categoriaProduto.includes(termoBusca);
+
+            return categoriaMatchDropdown && buscaMatch;
+        });
+
+        produtosFiltrados = sortProdutos(produtosFiltrados); 
+
+        productCountDisplay.textContent = `${produtosFiltrados.length} produto(s) encontrado(s)`;
+        
+        produtosList.innerHTML = '';
+        
+        if (produtosFiltrados.length === 0) {
+            produtosList.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; padding: 50px;">Nenhum produto encontrado com os filtros selecionados.</p>';
+            return;
+        }
+
+        produtosFiltrados.forEach(produto => {
+            // Se o seu localStorage guarda "1250.99", use formatarPrecoBR(precoToFloat(produto.preco))
+            // para formatar corretamente.
+            // Se o seu produto.html usa R$ 1250.99, ele funcionava, mas com o erro no cálculo.
+            // Para garantir a exibição no formato BR, use:
+            const precoFormatado = formatarPrecoBR(precoToFloat(produto.preco)); 
+
+            // Determina a imagem
+            const imagemSrc = produto.imagem && produto.imagem.startsWith('data:image') 
+                ? produto.imagem 
+                : `../${produto.imagem}`;
+
+            produtosList.innerHTML += `
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="${imagemSrc}" alt="${produto.nome}" onerror="this.onerror=null;this.src='../img/placeholder.png';">
+                        <button class="favorite-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag">${produto.categoria}</span>
+                        <h4>${produto.nome}</h4>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.5 (25) 
+                        </div>
+                        <p class="price">${precoFormatado}</p> <button class="add-to-cart-btn" onclick="handleAddToCart(${produto.id})">
+                            <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    // Event Listeners para Filtragem e Ordenação
+    categorySelect.addEventListener('change', function() {
+        filtroCategoria = this.value;
+        updateProdutoList();
+    });
+
+    searchInput.addEventListener('input', function() {
+        clearTimeout(this.timeout); 
+        this.timeout = setTimeout(() => {
+            filtroBusca = this.value;
+            updateProdutoList();
+        }, 300); 
+    });
+    
+    sortSelect.addEventListener('change', function() {
+        filtroOrdenacao = this.value;
+        updateProdutoList();
+    });
+
+    // Inicialização da página
+    document.addEventListener("DOMContentLoaded", function() {
+        // Inicializa o estado de busca a partir do query string (URL)
+        const params = new URLSearchParams(window.location.search);
+        const termoURL = params.get('q');
+        if (termoURL) {
+            filtroBusca = decodeURIComponent(termoURL);
+            searchInput.value = filtroBusca; 
+        }
+
+        renderCategoryOptions();
+        updateProdutoList();
+        updateCartCount(); // Atualiza o contador do carrinho ao carregar a página
+    });
+</script>
+
+</body>
+</html>

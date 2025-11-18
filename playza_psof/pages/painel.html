@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Playza</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght=700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-content">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/logo.png" alt="Playza Logo" class="header-logo-img"></a>
+        </div>
+        <nav class="main-nav">
+            <a href="../index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="contato.html">Contato</a> 
+        </nav>
+        <div class="header-actions">
+            <form id="headerSearchForm" onsubmit="handleHeaderSearch(event)">
+                <div class="search-bar">
+                    <button type="submit" class="search-icon-btn"><i class="fas fa-search"></i></button>
+                    <input type="text" id="headerSearchInput" placeholder="Buscar instrumentos...">
+                </div>
+            </form>
+            
+            <a href="carrinho.html" class="action-icon cart-icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                Carrinho
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+            
+            <a href="login.html" class="action-icon"><i class="fas fa-user-circle"></i> Entrar</a>
+            <a href="cadastro.html" class="btn-primary">Cadastrar</a>
+        </div>
+    </div>
+</header>
+
+<main class="admin-panel-content">
+    <div class="container">
+        <h1 class="page-title">Painel Administrativo</h1>
+
+        <section class="form-section">
+            <h2 id="formTitle">Adicionar Produto</h2>
+            <form id="formProduto">
+                <input type="hidden" id="produtoIndex" value=""> 
+
+                <div class="form-group">
+                    <label for="nome">Nome do Produto</label>
+                    <input type="text" id="nome" placeholder="Nome do Produto" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="preco">Preço (Use ponto, ex: 1250.99)</label>
+                    <input type="number" id="preco" placeholder="Preço" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">Categoria</label>
+                    <input type="text" id="categoria" placeholder="Ex: Violão, Bateria, Piano" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="imagemFile">Arquivo de Imagem (Upload ou Colar)</label>
+                    <input type="file" id="imagemFile" accept="image/*">
+                    <div id="imagePreview">Clique ou Cole Imagem</div>
+                    <small style="color: #666;">*Selecione ou cole (Ctrl+V) a imagem do produto. (Salva no navegador via Base64)</small>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">Adicionar Produto</button>
+                <button type="button" id="cancelBtn" class="btn-secondary" style="display: none;">Cancelar Edição</button>
+            </form>
+        </section>
+
+        <section class="produtos-section">
+            <h2>Produtos Cadastrados</h2>
+            <div id="produtosList">
+                </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-about">
+            <div class="logo-footer">PLAYZA</div>
+            <p>Há mais de 20 anos oferecendo os melhores instrumentos musicais para músicos iniciantes e profissionais.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Categorias</h4>
+            <ul>
+                <li><a href="#">Violões e Guitarras</a></li>
+                <li><a href="#">Pianos e Teclados</a></li>
+                <li><a href="#">Baterias</a></li>
+                <li><a href="#">Instrumentos de Corda</a></li>
+                <li><a href="#">Instrumentos de Sopro</a></li>
+                <li><a href="#">Acessórios</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Atendimento</h4>
+            <ul>
+                <li><a href="#">Central de Ajuda</a></li>
+                <li><a href="#">Política de Trocas</a></li>
+                <li><a href="#">Garantia</a></li>
+                <li><a href="#">Entrega e Frete</a></li>
+                <li><a href="#">Termos de Uso</a></li>
+                <li><a href="#">Privacidade</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contato</h4>
+            <p><i class="fas fa-phone-alt"></i> (11) 3456-7890</p>
+            <p><i class="fas fa-envelope"></i> contato@playza.com.br</p>
+            <p><i class="fas fa-map-marker-alt"></i> Rua da Música, 123 <br> Centro - São Paulo, SP</p>
+            <h4 class="schedule-title">Horário de Atendimento:</h4>
+            <p>Segunda a Sexta: 9h às 18h</p>
+            <p>Sábado: 9h às 17h</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Playza . Todos os direitos reservados.</p>
+        <p>CNPJ: 12.345.678/0001-90 | Certificado SSL</p>
+    </div>
+</footer>
+
+<script>
+    // ===============================================
+    // CONFIGURAÇÃO E DADOS BASE
+    // ===============================================
+
+    // PRODUTOS BASE ATUALIZADOS para usar caminhos de arquivo, alinhando com index.html
+    const PRODUTOS_BASE = [
+        // Usando um nome de arquivo que pode existir na pasta img/
+        { id: 1, nome: "Violão Eletroacústico Tagima", preco: "1250.99", categoria: "Violão", imagem: "img/violao_eletroacustico_tagima.webp" }, 
+        { id: 2, nome: "Bateria Acústica Michael Classic", preco: "3500.50", categoria: "Bateria", imagem: "img/bateria_acustica_michael_classic.webp" },
+        { id: 3, nome: "Teclado Arranjador Yamaha PSR", preco: "2900.00", categoria: "Piano", imagem: "img/teclado_arranjador_yamaha_PSR-E473.jpg" }
+    ];
+
+    let produtos = [];
+    let imagemBase64 = null; 
+
+    // Referências DOM
+    const imageFile = document.getElementById('imagemFile');
+    const imagePreview = document.getElementById('imagePreview');
+    const formProduto = document.getElementById('formProduto');
+    const formTitle = document.getElementById('formTitle');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+
+    // ===============================================
+    // FUNÇÕES DE LOCALSTORAGE
+    // ===============================================
+
+    function initializeProducts() {
+        if (!localStorage.getItem('produtos')) {
+            // Se não houver, salva os produtos base
+            localStorage.setItem('produtos', JSON.stringify(PRODUTOS_BASE));
+        }
+    }
+
+    function getProdutos() {
+        initializeProducts();
+        produtos = JSON.parse(localStorage.getItem('produtos')) || [];
+        return produtos;
+    }
+
+    function saveProdutos() {
+        localStorage.setItem('produtos', JSON.stringify(produtos));
+    }
+
+
+    // ===============================================
+    // FUNÇÕES UTILITÁRIAS
+    // ===============================================
+
+    function formatarPrecoBR(valor) {
+        const precoFloat = parseFloat(valor);
+        if (isNaN(precoFloat)) return "R$ --";
+        
+        return new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+            minimumFractionDigits: 2
+        }).format(precoFloat);
+    }
+
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+
+    function renderImagePreview(base64) {
+        if (base64) {
+            imagePreview.style.backgroundImage = `url('${base64}')`;
+            imagePreview.textContent = '';
+            imageBase64 = base64;
+        } else {
+            imagePreview.style.backgroundImage = 'none';
+            imagePreview.textContent = 'Clique ou Cole Imagem';
+            imageBase64 = null;
+        }
+    }
+    
+    /**
+     * CORREÇÃO PRINCIPAL: Determina a URL correta da imagem.
+     * Se for um Base64, usa o Base64.
+     * Se for um caminho de arquivo (ex: img/violao.webp), adiciona '../' para corrigir o caminho relativo.
+     */
+    function renderProductImage(imagem) {
+        // Se a string começar com 'data:image', é Base64 (salvo pelo painel)
+        if (imagem && imagem.startsWith('data:image')) {
+            return imagem; 
+        } 
+        // Se for um caminho de arquivo (salvo pelo PRODUTOS_BASE ou digitado)
+        // Adiciona '../' para o caminho ser acessível a partir de pages/painel.html
+        else if (imagem) {
+             return `../${imagem}`;
+        }
+        // Se não tiver imagem
+        return 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50%" x="50%" dominant-baseline="middle" text-anchor="middle" font-size="12" fill="gray">Sem Imagem</text></svg>'; 
+    }
+    
+    function handleHeaderSearch(event) {
+        event.preventDefault(); 
+        const input = document.getElementById('headerSearchInput');
+        const termo = input.value.trim();
+
+        if (termo) {
+            const termoCodificado = encodeURIComponent(termo);
+            window.location.href = `produtos.html?q=${termoCodificado}`;
+        } else {
+            window.location.href = 'produtos.html';
+        }
+    }
+
+
+    // ===============================================
+    // LÓGICA CRUD (LOCALSTORAGE)
+    // ===============================================
+
+    function resetFormState() {
+        formProduto.reset();
+        document.getElementById('produtoIndex').value = ''; 
+        cancelBtn.style.display = 'none';
+        submitBtn.innerText = 'Adicionar Produto';
+        formTitle.innerText = 'Adicionar Produto';
+        renderImagePreview(null); // Limpa a preview
+    }
+    
+    window.excluirProduto = function(index) {
+        if (!confirm("Tem certeza que deseja excluir este produto?")) {
+            return;
+        }
+        getProdutos(); 
+        produtos.splice(index, 1); 
+        saveProdutos(); 
+        updateProdutoList(); 
+        resetFormState(); 
+    }
+
+    window.editarProduto = function(index) {
+        getProdutos();
+        const produto = produtos[index];
+
+        document.getElementById('nome').value = produto.nome;
+        document.getElementById('preco').value = produto.preco; 
+        document.getElementById('categoria').value = produto.categoria || '';
+        
+        // Define o Base64/Caminho da imagem para a Preview
+        // Se for um caminho de arquivo (img/...), ele não renderizará a preview corretamente,
+        // mas garante que o campo 'imagemBase64' seja preenchido com o caminho para não perder a informação.
+        renderImagePreview(produto.imagem); 
+        
+        document.getElementById('produtoIndex').value = index; 
+        submitBtn.innerText = 'Salvar Alterações';
+        cancelBtn.style.display = 'inline-block';
+        formTitle.innerText = `Editar Produto: ${produto.nome}`;
+        
+        document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateProdutoList() {
+        getProdutos();
+        const lista = document.getElementById('produtosList');
+        lista.innerHTML = ''; 
+
+        if (produtos.length === 0) {
+            lista.innerHTML = '<p style="text-align: center; padding: 20px;">Nenhum produto cadastrado. Cadastre um novo para começar!</p>';
+            return;
+        }
+
+        produtos.forEach((produto, index) => {
+            const precoFormatado = formatarPrecoBR(produto.preco);
+            // USA A FUNÇÃO CORRIGIDA AQUI
+            const imageUrl = renderProductImage(produto.imagem);
+
+            lista.innerHTML += `
+                <div class="produto-card">
+                    <div class="product-image-container">
+                        <img src="${imageUrl}" alt="${produto.nome}" onerror="this.onerror=null;this.src='../img/placeholder.png';">
+                    </div>
+                    <div class="product-info">
+                        <h3>${produto.nome}</h3>
+                        <p class="category-tag">Categoria: ${produto.categoria || 'Não Especificada'}</p>
+                        <p class="price-admin">Preço: ${precoFormatado}</p>
+                        <button class="btn-edit" onclick="editarProduto(${index})"><i class="fas fa-edit"></i> Editar</button>
+                        <button class="btn-delete" onclick="excluirProduto(${index})"><i class="fas fa-trash-alt"></i> Excluir</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    formProduto.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const index = document.getElementById('produtoIndex').value; 
+        const nome = document.getElementById('nome').value;
+        const preco = document.getElementById('preco').value; 
+        const categoria = document.getElementById('categoria').value;
+        
+        // Se a imagemBase64 foi preenchida pelo paste/upload, usa ela.
+        // Se estiver em modo edição e a imagemBase64 for nula (e o campo file não foi alterado), 
+        // usa o valor original do produto (que pode ser um caminho 'img/...')
+        let imagem;
+        if (imageBase64) {
+            imagem = imageBase64; // Base64 ou novo Base64
+        } else if (index !== "" && produtos[index] && produtos[index].imagem) {
+            imagem = produtos[index].imagem; // Mantém o valor original (caminho 'img/...')
+        } else {
+            alert("O campo de imagem é obrigatório.");
+            return;
+        }
+        
+        if (!nome || !preco || !categoria) {
+            alert("Os campos de nome, preço e categoria devem ser preenchidos.");
+            return;
+        }
+
+        const novoProduto = { nome, preco, imagem, categoria };
+        getProdutos(); 
+
+        if (index !== "") {
+            novoProduto.id = produtos[index].id; // Mantém o ID original
+            produtos[index] = novoProduto;
+        } else {
+            // Gera um ID simples. O painel original não tinha ID, mas é bom ter.
+            novoProduto.id = produtos.length > 0 ? Math.max(...produtos.map(p => p.id || 0)) + 1 : 1; 
+            produtos.push(novoProduto);
+        }
+
+        saveProdutos();
+        updateProdutoList();
+        resetFormState();
+    });
+
+    document.getElementById('cancelBtn').addEventListener('click', resetFormState);
+
+
+    // ===============================================
+    // EVENTOS DE IMAGEM (Upload e Colar)
+    // ===============================================
+
+    imageFile.addEventListener('change', async function() {
+        if (this.files.length > 0) {
+            try {
+                const base64 = await fileToBase64(this.files[0]);
+                renderImagePreview(base64);
+            } catch (error) {
+                console.error("Erro ao ler arquivo:", error);
+                alert("Erro ao carregar a imagem.");
+                renderImagePreview(null);
+            }
+        }
+    });
+    
+    imagePreview.addEventListener('click', function() {
+        imageFile.click();
+    });
+
+    document.addEventListener('paste', function(e) {
+        if (document.activeElement.closest('.form-section')) {
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf('image') !== -1) {
+                    e.preventDefault();
+                    const file = items[i].getAsFile();
+                    if (file) {
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(file);
+                        imageFile.files = dataTransfer.files;
+
+                        fileToBase64(file)
+                            .then(base64 => {
+                                renderImagePreview(base64);
+                            })
+                            .catch(error => {
+                                console.error("Erro ao colar imagem:", error);
+                                alert("Erro ao processar a imagem colada.");
+                                renderImagePreview(null);
+                            });
+                    }
+                    return;
+                }
+            }
+        }
+    });
+
+    // Carregar a lista de produtos ao iniciar a página
+    document.addEventListener("DOMContentLoaded", updateProdutoList);
+</script>
+</body>
+</html>

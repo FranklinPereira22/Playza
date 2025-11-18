@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho - Playza</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-content">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/logo.png" alt="Playza Logo" class="header-logo-img"></a>
+        </div>
+        <nav class="main-nav">
+            <a href="../index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="contato.html">Contato</a> 
+        </nav>
+        <div class="header-actions">
+            <form id="headerSearchForm" onsubmit="handleHeaderSearch(event)">
+                <div class="search-bar">
+                    <button type="submit" class="search-icon-btn"><i class="fas fa-search"></i></button>
+                    <input type="text" id="headerSearchInput" placeholder="Buscar instrumentos...">
+                </div>
+            </form>
+            
+            <a href="carrinho.html" class="action-icon cart-icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                Carrinho
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+            
+            <a href="login.html" class="action-icon"><i class="fas fa-user-circle"></i> Entrar</a>
+            <a href="cadastro.html" class="btn-primary">Cadastrar</a>
+        </div>
+    </div>
+</header>
+
+<main class="cart-page-content">
+    <div class="container">
+        <h1 class="page-title">Seu Carrinho de Compras</h1>
+        
+        <div class="cart-container">
+            
+            <div class="cart-list">
+                <div class="cart-header-row">
+                    <span>Produto</span>
+                    <span class="header-quantity">Quantidade</span>
+                    <span class="header-price">Subtotal</span>
+                    <span class="header-remove"></span>
+                </div>
+                <div id="cartItems">
+                    </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2>Resumo do Pedido</h2>
+                <div class="summary-row">
+                    <span>Subtotal dos Produtos:</span>
+                    <span id="subtotalValue" class="summary-value">R$ 0,00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Frete (Fixo):</span>
+                    <span id="shippingValue" class="summary-value">R$ 0,00</span>
+                </div>
+                <div class="summary-total">
+                    <span>Total a Pagar:</span>
+                    <span id="totalValue" class="summary-value">R$ 0,00</span>
+                </div>
+                
+                <button class="btn-checkout" onclick="alert('Funcionalidade de Checkout em desenvolvimento! Total: ' + document.getElementById('totalValue').textContent)">
+                    <i class="fas fa-credit-card"></i> Finalizar Compra
+                </button>
+                <a href="produtos.html" class="btn-continue">
+                    <i class="fas fa-arrow-left"></i> Continuar Comprando
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-about">
+            <div class="logo-footer">PLAYZA</div>
+            <p>Há mais de 20 anos oferecendo os melhores instrumentos musicais para músicos iniciantes e profissionais.</p>
+             <div class="social-icons">
+                 <a href="#"><i class="fab fa-facebook-f"></i></a>
+                 <a href="#"><i class="fab fa-instagram"></i></a>
+                 <a href="#"><i class="fab fa-x"></i></a>
+                 <a href="#"><i class="fab fa-youtube"></i></a>
+             </div>
+        </div>
+        <div class="footer-links">
+            <h4>Categorias</h4>
+             <ul>
+                 <li><a href="#">Violões e Guitarras</a></li>
+                 <li><a href="#">Pianos e Teclados</a></li>
+                 <li><a href="#">Baterias</a></li>
+                 <li><a href="#">Instrumentos de Corda</a></li>
+                 <li><a href="#">Instrumentos de Sopro</a></li>
+                 <li><a href="#">Acessórios</a></li>
+             </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Atendimento</h4>
+             <ul>
+                 <li><a href="#">Central de Ajuda</a></li>
+                 <li><a href="#">Política de Trocas</a></li>
+                 <li><a href="#">Garantia</a></li>
+                 <li><a href="#">Entrega e Frete</a></li>
+                 <li><a href="#">Termos de Uso</a></li>
+                 <li><a href="#">Privacidade</a></li>
+             </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contato</h4>
+             <p><i class="fas fa-phone-alt"></i> (11) 3456-7890</p>
+             <p><i class="fas fa-envelope"></i> contato@playza.com.br</p>
+             <p><i class="fas fa-map-marker-alt"></i> Rua da Música, 123 <br> Centro - São Paulo, SP</p>
+             <h4 class="schedule-title">Horário de Atendimento:</h4>
+             <p>Segunda a Sexta: 9h às 18h</p>
+             <p>Sábado: 9h às 17h</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Playza . Todos os direitos reservados.</p>
+        <p>CNPJ: 12.345.678/0001-90 | Certificado SSL</p>
+    </div>
+</footer>
+
+<script>
+    // ==========================================================
+    // MÓDULO DE GERENCIAMENTO DO CARRINHO (LOCALSTORAGE)
+    // ==========================================================
+
+    function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
+    function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
+
+    // Exporta para ser acessível pelo onclick
+    window.removeFromCart = function(productId) {
+        let cart = getCart();
+        const id = parseInt(productId); // Garante que o ID é um número
+        cart = cart.filter(item => item.id !== id);
+        saveCart(cart);
+        renderCart(); // Atualiza a lista
+        updateCartCount();
+    }
+
+    // Exporta para ser acessível pelo onchange/onclick
+    window.updateQuantity = function(productId, quantityValue) {
+        const id = parseInt(productId);
+        let newQuantity = parseInt(quantityValue);
+        let cart = getCart();
+        const item = cart.find(item => item.id === id);
+
+        if (item) {
+            if (isNaN(newQuantity) || newQuantity < 1) {
+                newQuantity = 1;
+            }
+
+            if (newQuantity > 0) {
+                item.quantity = newQuantity;
+            } else {
+                // Se a quantidade for 0, remove o item
+                window.removeFromCart(id);
+                return; 
+            }
+        }
+
+        saveCart(cart);
+        renderCart(); // Recalcula totais
+        updateCartCount();
+    }
+
+    // ==========================================================
+    // FUNÇÕES UTILITÁRIAS E DE FORMATAÇÃO (CORREÇÃO DECIMAL)
+    // ==========================================================
+
+    /**
+     * Converte a string de preço (salva no localStorage) para Float.
+     * Esta função é crucial para corrigir a exibição de 125.099,00.
+     * Ela assume que o preço foi salvo no formato US/Internacional (ponto decimal)
+     * mas trata casos onde o formato BR (vírgula decimal) foi misturado.
+     */
+    function precoToFloat(precoString) {
+        if (!precoString) return 0;
+        
+        let correctedValue = precoString.toString();
+        
+        // 1. Remove qualquer separador de milhar (ponto) se houver vírgula (formato BR)
+        if (correctedValue.includes(',')) {
+            correctedValue = correctedValue.replace(/\./g, '');
+            // 2. Converte a vírgula para ponto (decimal JS)
+            correctedValue = correctedValue.replace(',', '.');
+        } 
+        // Se o valor for "1250.99" (formato US), o código acima não fará nada, o que é o correto.
+        // Se a correção não fosse feita, o replace no código anterior transformava "1250.99" em "125099".
+
+        return parseFloat(correctedValue);
+    }
+
+    function formatarPrecoBR(valorFloat) {
+        if (isNaN(valorFloat)) return "R$ 0,00";
+        return new Intl.NumberFormat('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+            minimumFractionDigits: 2
+        }).format(valorFloat);
+    }
+    
+    // Função que ajusta o caminho para a imagem
+    function renderProductImage(imagem) {
+        // Se a string começar com 'data:image', é Base64 (salvo pelo painel)
+        if (imagem && imagem.startsWith('data:image')) {
+            return imagem; 
+        } 
+        // Se for um caminho de arquivo (ex: img/violao.webp), adiciona '../'
+        else if (imagem) {
+            return `../${imagem}`;
+        }
+        return '../img/placeholder.png'; 
+    }
+
+    // Função de busca do header (necessária para a barra de busca)
+    function handleHeaderSearch(event) {
+        event.preventDefault(); 
+        const input = document.getElementById('headerSearchInput');
+        const termo = input.value.trim();
+
+        if (termo) {
+            const termoCodificado = encodeURIComponent(termo);
+            window.location.href = `produtos.html?q=${termoCodificado}`;
+        } else {
+            window.location.href = 'produtos.html';
+        }
+    }
+
+    // Atualiza o contador de itens no header
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        const cartIcon = document.getElementById('cartCount');
+        
+        if (cartIcon) {
+            cartIcon.textContent = count > 0 ? count : '';
+            cartIcon.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+
+    // ==========================================================
+    // FUNÇÕES DE RENDERIZAÇÃO
+    // ==========================================================
+    
+    function renderCart() {
+        const cart = getCart();
+        const cartItemsContainer = document.getElementById('cartItems');
+        let subtotal = 0;
+        
+        cartItemsContainer.innerHTML = '';
+        
+        if (cart.length === 0) {
+            // Se o carrinho estiver vazio, exibe a mensagem de carrinho vazio.
+            cartItemsContainer.innerHTML = `
+                <div class="empty-cart-message-container">
+                    <p class="empty-cart-message">Seu carrinho está vazio.</p>
+                    <a href="produtos.html" class="btn-primary">Explore nossos produtos!</a>
+                </div>
+            `;
+            // Zera o resumo do pedido
+            updateSummary(0); 
+            return;
+        } 
+
+        cart.forEach(item => {
+            // Usa a função CORRIGIDA para obter o float correto para cálculo
+            const precoUnitarioFloat = precoToFloat(item.preco);
+            const precoTotalItem = precoUnitarioFloat * item.quantity;
+            subtotal += precoTotalItem;
+
+            const imageUrl = renderProductImage(item.imagem);
+
+            cartItemsContainer.innerHTML += `
+                <div class="cart-item" data-product-id="${item.id}">
+                    <div class="cart-item-info">
+                        <img src="${imageUrl}" alt="${item.nome}" class="cart-item-image" onerror="this.onerror=null;this.src='../img/placeholder.png';">
+                        <div class="cart-item-details">
+                            <h4>${item.nome}</h4>
+                            <p>Preço Unitário: ${formatarPrecoBR(precoUnitarioFloat)}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-quantity">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" ${item.quantity <= 1 ? 'disabled' : ''}>-</button>
+                        <input type="number" value="${item.quantity}" min="1" 
+                            onchange="updateQuantity(${item.id}, this.value)">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    </div>
+                    
+                    <div class="cart-item-price">
+                        ${formatarPrecoBR(precoTotalItem)}
+                    </div>
+                    
+                    <div class="cart-item-remove">
+                        <button onclick="removeFromCart(${item.id})"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        // Renderiza os totais
+        updateSummary(subtotal);
+    }
+
+    function updateSummary(subtotal) {
+        const FRETE = 50.00; // Frete Fixo (conforme visto na sua imagem)
+        let total = subtotal;
+        let freteDisplay = formatarPrecoBR(0);
+
+        if (subtotal > 0) {
+            total = subtotal + FRETE;
+            freteDisplay = formatarPrecoBR(FRETE);
+        }
+        
+        document.getElementById('subtotalValue').textContent = formatarPrecoBR(subtotal);
+        document.getElementById('shippingValue').textContent = freteDisplay;
+        document.getElementById('totalValue').textContent = formatarPrecoBR(total);
+    }
+
+
+    // Inicialização da página
+    document.addEventListener("DOMContentLoaded", function() {
+        renderCart();
+        updateCartCount(); // Atualiza o contador do header
+    });
+</script>
+
+</body>
+</html>

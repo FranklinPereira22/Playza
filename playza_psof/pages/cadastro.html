@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Playza</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav-content">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/logo.png" alt="Playza Logo" class="header-logo-img"></a>
+        </div>
+        <nav class="main-nav">
+            <a href="../index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="contato.html">Contato</a> 
+        </nav>
+        <div class="header-actions">
+            <form id="headerSearchForm" onsubmit="handleHeaderSearch(event)">
+                <div class="search-bar">
+                    <button type="submit" class="search-icon-btn"><i class="fas fa-search"></i></button>
+                    <input type="text" id="headerSearchInput" placeholder="Buscar instrumentos...">
+                </div>
+            </form>
+            
+            <a href="carrinho.html" class="action-icon cart-icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                Carrinho
+                <span id="cartCount" class="cart-count">0</span>
+            </a>
+            
+            <a href="login.html" class="action-icon"><i class="fas fa-user-circle"></i> Entrar</a>
+            <a href="cadastro.html" class="btn-primary">Cadastrar</a>
+        </div>
+    </div>
+</header>
+
+    <section class="form-container">
+        <div class="auth-card">
+            <h3>Crie sua Conta</h3>
+            <form id="cadastroForm" class="auth-form">
+                <input type="text" placeholder="Nome Completo" id="nomeCadastro" required>
+                <input type="email" placeholder="Seu e-mail" id="emailCadastro" required>
+                <input type="password" placeholder="Crie uma senha" id="senha" required>
+                <input type="password" placeholder="Confirme a senha" id="confirmaSenha" required>
+                <button type="submit" class="btn-hero-primary">Criar Conta</button>
+                <div id="cadastroMessage" class="form-message"></div>
+            </form>
+            <p>Já tem conta? <a href="login.html">Faça login</a></p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <div class="logo-footer">PLAYZA</div>
+                <p>Há mais de 20 anos oferecendo os melhores instrumentos musicais para músicos iniciantes e profissionais.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-x"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Categorias</h4>
+                <ul>
+                    <li><a href="#">Violões e Guitarras</a></li>
+                    <li><a href="#">Pianos e Teclados</a></li>
+                    <li><a href="#">Baterias</a></li>
+                    <li><a href="#">Instrumentos de Corda</a></li>
+                    <li><a href="#">Instrumentos de Sopro</a></li>
+                    <li><a href="#">Acessórios</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Política de Trocas</a></li>
+                    <li><a href="#">Garantia</a></li>
+                    <li><a href="#">Entrega e Frete</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p><i class="fas fa-phone-alt"></i> (11) 3456-7890</p>
+                <p><i class="fas fa-envelope"></i> contato@playza.com.br</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua da Música, 123 <br> Centro - São Paulo, SP</p>
+                <h4 class="schedule-title">Horário de Atendimento:</h4>
+                <p>Segunda a Sexta: 9h às 18h</p>
+                <p>Sábado: 9h às 17h</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Playza . Todos os direitos reservados.</p>
+            <p>CNPJ: 12.345.678/0001-90 | Certificado SSL</p>
+        </div>
+    </footer>
+
+    <script>
+        // FUNÇÃO DE BUSCA DO HEADER
+        function handleHeaderSearch(event) {
+            event.preventDefault(); 
+            
+            const input = document.getElementById('headerSearchInput');
+            const termo = input.value.trim();
+
+            if (termo) {
+                const termoCodificado = encodeURIComponent(termo);
+                // Redireciona para produtos.html com o termo de busca na query string
+                window.location.href = `produtos.html?q=${termoCodificado}`;
+            } else {
+                window.location.href = 'produtos.html';
+            }
+        }
+
+        // LÓGICA DO FORMULÁRIO DE CADASTRO
+        document.getElementById('cadastroForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const senha = document.getElementById('senha').value;
+            const confirmaSenha = document.getElementById('confirmaSenha').value;
+            const messageElement = document.getElementById('cadastroMessage');
+
+            messageElement.style.display = 'none';
+
+            if (senha !== confirmaSenha) {
+                messageElement.textContent = 'Erro: As senhas não coincidem. Por favor, tente novamente.';
+                messageElement.className = 'form-message error';
+                messageElement.style.display = 'block';
+                return;
+            }
+
+            // Simula o registro
+            setTimeout(() => {
+                event.target.reset();
+                messageElement.textContent = 'Cadastro realizado com sucesso! Você será redirecionado para o Login.';
+                messageElement.className = 'form-message success';
+                messageElement.style.display = 'block';
+
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000); 
+
+            }, 500);
+        });
+
+        // ==========================================================
+    // FUNÇÕES MÍNIMAS DE CARRINHO (PARA CONTADOR NO HEADER)
+    // ==========================================================
+
+    // Função essencial para ler o carrinho do Local Storage
+    function getCart() {
+        return JSON.parse(localStorage.getItem('cart')) || [];
+    }
+
+    /**
+     * Atualiza o número de itens no ícone do carrinho no header.
+     */
+    function updateCartCount() {
+        const cart = getCart();
+        
+        // Calcula o total de itens (somando a quantidade de cada produto)
+        const count = cart.reduce((total, item) => total + item.quantity, 0);
+        
+        const cartIcon = document.getElementById('cartCount');
+        
+        if (cartIcon) {
+            cartIcon.textContent = count > 0 ? count : '';
+            // Mostra o círculo de contagem apenas se houver itens
+            cartIcon.style.display = count > 0 ? 'inline-block' : 'none';
+        }
+    }
+
+    // Inicialização: Garante que o contador apareça ao carregar a página
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+    </script>
+
+</body>
+</html>
